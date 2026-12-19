@@ -38,19 +38,11 @@ const steps = [
   },
 ];
 
-export function LandingHero({
-  totalCourses,
-  totalCategories,
-  isSignedIn,
-}: LandingHeroProps) {
+export function LandingHero(props: LandingHeroProps) {
   return (
     <section className="border-b border-border">
       <div className="mx-auto grid max-w-6xl items-center gap-16 px-6 py-20 lg:grid-cols-[1.15fr_1fr] lg:py-28">
-        <LandingCopy
-          totalCourses={totalCourses}
-          totalCategories={totalCategories}
-          isSignedIn={isSignedIn}
-        />
+        <LandingCopy {...props} />
         <LandingSteps />
       </div>
     </section>
