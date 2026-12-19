@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { MAX_NOTE_LENGTH as MAX } from "~/lib/notes";
 import { describeNoteDraft } from "../index";
-
-const MAX = 2000;
 
 describe("describeNoteDraft", () => {
   it("is empty and unsaveable before the Student writes anything", () => {

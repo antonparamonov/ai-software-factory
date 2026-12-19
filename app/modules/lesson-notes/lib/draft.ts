@@ -9,7 +9,15 @@ export type NoteDraft = {
   canSave: boolean;
 };
 
-export function readDraft(draft: string, savedBody: string | null): NoteDraft {
+/**
+ * Where a Student's note draft stands against what is saved: whether it can
+ * be saved, and what the footer under the note should say.
+ * `savedBody` is null when the Student has no note on this lesson yet.
+ */
+export function describeNoteDraft(
+  draft: string,
+  savedBody: string | null
+): NoteDraft {
   const length = draft.length;
   const state = stateOf(draft, savedBody);
   return {
