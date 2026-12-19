@@ -35,6 +35,12 @@ describe("describeNoteDraft", () => {
     expect(draft.canSave).toBe(false);
   });
 
+  it("is saved after saving a draft with surrounding whitespace", () => {
+    const draft = describeNoteDraft("  Result types \n", "Result types");
+    expect(draft.state).toBe("saved");
+    expect(draft.canSave).toBe(false);
+  });
+
   it("is unsaved when the draft differs from the saved note", () => {
     const draft = describeNoteDraft("Result types!", "Result types");
     expect(draft.state).toBe("unsaved");

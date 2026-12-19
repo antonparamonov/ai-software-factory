@@ -23,6 +23,7 @@ export function readDraft(draft: string, savedBody: string | null): NoteDraft {
 function stateOf(draft: string, savedBody: string | null): NoteDraftState {
   if (draft.length > MAX_NOTE_LENGTH) return "too-long";
   if (draft.trim().length === 0) return "empty";
-  if (draft === savedBody) return "saved";
+  // The server saves the trimmed body, so compare what it would store.
+  if (draft.trim() === savedBody) return "saved";
   return "unsaved";
 }
